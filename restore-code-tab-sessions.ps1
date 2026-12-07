@@ -108,13 +108,16 @@ if (-not $NoBackup) {
     Write-Host "Backed up index    : $backupDir" -ForegroundColor DarkGray
 }
 
-# 5. Copy local_*.json cards from all other account/org folders across all discovered roots
+# 5. Copy missing local_*.json cards and update stale ones if a newer version exists in another account folder
 $copiedCount = 0
-$existingNames = @{}
-Get-ChildItem $targetDir -Filter 'local_*.json' -ErrorAction SilentlyContinue | ForEach-Object {
-    $existingNames[$_.Name] = $true
+$updatedCount = 0
+$targetCards = @{}
+Get-ChildItem $targetDir -Filter 'local_*.json' -File -ErrorAction SilentlyContinue | ForEach-Object {
+    $targetCards[$_.Name] = $_
 }
 
+# Pick the newest source file per card name across all other account/org folders
+$newestSourceCards = @{}
 foreach ($root in $allRoots) {
     if (-not (Test-Path $root)) { continue }
     Get-ChildItem $root -Directory -ErrorAction SilentlyContinue | ForEach-Object {
@@ -123,17 +126,29 @@ foreach ($root in $allRoots) {
             $orgDir = $_
             if ($orgDir.FullName -eq $targetDir) { return }
             Get-ChildItem $orgDir.FullName -Filter 'local_*.json' -File -ErrorAction SilentlyContinue | ForEach-Object {
-                if (-not $existingNames.ContainsKey($_.Name)) {
-                    Copy-Item -Path $_.FullName -Destination (Join-Path $targetDir $_.Name)
-                    $existingNames[$_.Name] = $true
-                    $copiedCount++
+                if (-not $newestSourceCards.ContainsKey($_.Name) -or $_.LastWriteTime -gt $newestSourceCards[$_.Name].LastWriteTime) {
+                    $newestSourceCards[$_.Name] = $_
                 }
             }
         }
     }
 }
 
-Write-Host "Copied $copiedCount card(s) from other account folders." -ForegroundColor Green
+foreach ($entry in $newestSourceCards.GetEnumerator()) {
+    $name = $entry.Key
+    $srcFile = $entry.Value
+    $destPath = Join-Path $targetDir $name
+
+    if (-not $targetCards.ContainsKey($name)) {
+        Copy-Item -Path $srcFile.FullName -Destination $destPath
+        $copiedCount++
+    } elseif ($srcFile.LastWriteTime -gt $targetCards[$name].LastWriteTime) {
+        Copy-Item -Path $srcFile.FullName -Destination $destPath -Force
+        $updatedCount++
+    }
+}
+
+Write-Host "Copied $copiedCount new card(s), updated $updatedCount existing card(s) from other account folders." -ForegroundColor Green
 
 # 6. Optionally generate cards for CLI/VS Code .jsonl transcripts that have no card yet
 $generatedCount = 0
