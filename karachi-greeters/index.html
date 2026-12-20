@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karachi Greeters — Free walks with a local volunteer</title>
+<meta name="description" content="Karachi Greeters offer free, personalized walks with local volunteers. Part of the International Greeter Association network.">
+<style>
+:root{--ink:#1d2b2a;--teal:#0f6b6b;--teal-d:#0a4a4a;--sand:#f7f0e3;--sand-d:#eadfc9;--clay:#c8552d;--white:#fffdf8;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.65 Georgia,"Times New Roman",serif;color:var(--ink);background:var(--white)}
+h1,h2,h3,.nav,.btn,label,.tag{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--teal)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,253,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--sand-d)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:800;font-size:1.15rem;color:var(--teal-d);text-decoration:none;letter-spacing:.2px}
+.logo span{color:var(--clay)}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;color:var(--ink);font-size:.95rem;font-weight:500}
+.nav ul a:hover{color:var(--clay)}
+.btn{display:inline-block;background:var(--clay);color:#fff;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{background:#a8441f}
+.btn.alt{background:transparent;color:var(--teal-d);border:2px solid var(--teal)}
+.btn.alt:hover{background:var(--teal);color:#fff}
+.hero{background:linear-gradient(160deg,var(--teal-d),var(--teal) 60%,#1d8a7a);color:#fff;padding:92px 0 100px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;bottom:-160px;width:460px;height:460px;border-radius:50%;background:rgba(247,240,227,.09)}
+.hero .urdu{font-size:1.7rem;opacity:.9;margin:0 0 6px;font-family:"Noto Nastaliq Urdu","Segoe UI",serif}
+.hero h1{font-size:clamp(2.2rem,5.5vw,3.8rem);line-height:1.1;margin:0 0 18px;max-width:14em}
+.hero p{max-width:36em;font-size:1.15rem;opacity:.95}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.hero .btn.alt{color:#fff;border-color:#fff}
+.hero .btn.alt:hover{background:#fff;color:var(--teal-d)}
+section{padding:76px 0}
+section.tint{background:var(--sand)}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);color:var(--teal-d);margin:0 0 10px;line-height:1.2}
+.lead{max-width:40em;color:#44524f;margin:0 0 38px}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:#fff;border:1px solid var(--sand-d);border-radius:var(--r);padding:26px}
+.card h3{margin:.2em 0 .4em;font-size:1.15rem;color:var(--teal-d)}
+.card p{margin:0;font-size:.97rem}
+.num{width:40px;height:40px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;font-weight:800;font-family:system-ui}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--clay)}
+.place{border-top:5px solid var(--teal)}
+.values{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));list-style:none;padding:0;margin:0}
+.values li{padding-left:34px;position:relative}
+.values li:before{content:"✓";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;text-align:center;font:700 .85rem/24px system-ui}
+form{display:grid;gap:16px;background:#fff;border:1px solid var(--sand-d);border-radius:var(--r);padding:30px;max-width:720px}
+.row{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+input,select,textarea{font:inherit;font-size:1rem;padding:11px 13px;border:1px solid #c9bfa8;border-radius:10px;background:var(--white);color:var(--ink)}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,a:focus-visible{outline:3px solid #f0a37f;outline-offset:2px}
+.note{font-size:.88rem;color:#5a6764}
+details{background:#fff;border:1px solid var(--sand-d);border-radius:12px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font:600 1.02rem "Segoe UI",system-ui,sans-serif;color:var(--teal-d)}
+details p{margin:10px 0 0}
+footer{background:var(--teal-d);color:#d8ece8;padding:46px 0;font-size:.92rem}
+footer a{color:#fff}
+.two{display:grid;gap:40px;grid-template-columns:1fr 1fr;align-items:start}
+.banner{background:#fff3cd;color:#5c4400;text-align:center;font:600 .85rem system-ui;padding:8px 14px}
+@media(max-width:760px){.nav ul{display:none}.row,.two{grid-template-columns:1fr}section{padding:56px 0}.hero{padding:64px 0 72px}}
+</style>
+</head>
+<body>
+<!-- SETUP NOTE: edit the CONFIG object at the bottom of this file (contact email / WhatsApp) before publishing. -->
+<div class="banner" id="setupBanner" hidden>Setup needed: add the Karachi Greeters contact email in the CONFIG block at the bottom of index.html.</div>
+<header>
+<div class="wrap nav">
+<a class="logo" href="#top">Karachi <span>Greeters</span></a>
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#how">How it works</a></li>
+<li><a href="#places">Places</a></li>
+<li><a href="#volunteer">Volunteer</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+<a class="btn" href="#request">Request a Greet</a>
+</div>
+</header>
+
+<main id="top">
+<div class="hero">
+<div class="wrap">
+<p class="urdu" lang="ur" dir="rtl">کراچی میں خوش آمدید</p>
+<h1>See Karachi through a local's eyes — for free.</h1>
+<p>Karachi Greeters are friendly volunteers who share their city with visitors on a personal walk. No script, no ticket, no tip. Just a local who loves Karachi and wants you to love it too.</p>
+<div class="cta">
+<a class="btn" href="#request">Request a Greet</a>
+<a class="btn alt" href="#volunteer">Become a Greeter</a>
+</div>
+</div>
+</div>
+
+<section id="about">
+<div class="wrap two">
+<div>
+<span class="tag">About us</span>
+<h2>A warm welcome to Pakistan's biggest city</h2>
+<p>Karachi is a city of sea breeze, colonial arches, bustling bazaars, and some of the best food in South Asia. It is also a city best understood with someone who lives here.</p>
+<p>Karachi Greeters is the local chapter of the worldwide <strong>Greeter movement</strong>, which began in New York in 1992 with Big Apple Greeters and now connects visitors with volunteers in well over a hundred destinations. We follow the core values of the <a href="https://internationalgreeter.org" rel="noopener">International Greeter Association</a>.</p>
+</div>
+<div class="card">
+<h3>The Greeter promise</h3>
+<ul class="values" style="grid-template-columns:1fr">
+<li><strong>Free.</strong> Every Greet is free of charge.</li>
+<li><strong>Personal.</strong> Small groups, up to six people, shaped around your interests.</li>
+<li><strong>Volunteer.</strong> Greeters share Karachi because they want to, not for money.</li>
+<li><strong>No tipping.</strong> If you'd like to give back, you can donate to the International Greeter Association.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="how" class="tint">
+<div class="wrap">
+<span class="tag">How it works</span>
+<h2>Four simple steps</h2>
+<p class="lead">It is not a standard tour. It is an unhurried walk with a local who adapts to what you want to see.</p>
+<div class="grid">
+<div class="card"><div class="num">1</div><h3>Send a request</h3><p>Tell us your dates, group size, languages and what you enjoy. Please write to us at least two weeks before arriving.</p></div>
+<div class="card"><div class="num">2</div><h3>Meet your Greeter</h3><p>We match you with a volunteer who shares your interests. You will talk through the details of your walk together.</p></div>
+<div class="card"><div class="num">3</div><h3>Walk the city</h3><p>Explore for a few hours at an easy pace: landmarks, neighbourhood streets, food stops and the stories behind them.</p></div>
+<div class="card"><div class="num">4</div><h3>Leave as a friend</h3><p>Share your experience, and consider supporting the greeter network. Never a tip for your Greeter.</p></div>
+</div>
+</div>
+</section>
+
+<section id="places">
+<div class="wrap">
+<span class="tag">Ideas for your walk</span>
+<h2>What a Greet might include</h2>
+<p class="lead">Your Greeter plans the walk with you. These are popular starting points, not a fixed itinerary.</p>
+<div class="grid">
+<div class="card place"><h3>Saddar &amp; Empress Market</h3><p>Victorian-era Gothic architecture and the lively old-city bazaars around it.</p></div>
+<div class="card place"><h3>Frere Hall &amp; Clifton</h3><p>Colonial-era gardens and halls, then the sea breeze of the Clifton waterfront.</p></div>
+<div class="card place"><h3>Mohatta Palace</h3><p>A pink-stone palace by the sea, now a museum of art and culture.</p></div>
+<div class="card place"><h3>Quaid-e-Azam's Mausoleum</h3><p>The white marble resting place of Pakistan's founder, and a story-rich stop.</p></div>
+<div class="card place"><h3>Food walks</h3><p>Biryani, nihari, chaat, kebab rolls and chai, guided by someone who knows the best corners.</p></div>
+<div class="card place"><h3>Old neighbourhoods &amp; crafts</h3><p>Back lanes, bazaars and the everyday life of Karachi's many communities.</p></div>
+</div>
+</div>
+</section>
+
+<section id="request" class="tint">
+<div class="wrap">
+<span class="tag">Visiting Karachi?</span>
+<h2>Request a Greet</h2>
+<p class="lead">Fill in the form and it opens an email to our team, ready to send. We'll reply as soon as a volunteer is available.</p>
+<form id="greetForm">
+<div class="row">
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Your email<input name="email" type="email" required autocomplete="email"></label>
+</div>
+<div class="row">
+<label>Preferred date(s)<input name="dates" placeholder="e.g. 10–12 March" required></label>
+<label>Group size (max 6)<select name="size"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+</div>
+<div class="row">
+<label>Where are you from?<input name="from" autocomplete="country-name"></label>
+<label>Languages you speak<input name="langs" placeholder="e.g. English, Urdu"></label>
+</div>
+<label>What are you interested in?<textarea name="interests" rows="4" placeholder="History, food, architecture, photography, markets…"></textarea></label>
+<button class="btn" type="submit">Prepare my request</button>
+<p class="note">Your details are only used to build the email on your own device. This site does not store them.</p>
+</form>
+</div>
+</section>
+
+<section id="volunteer">
+<div class="wrap two">
+<div>
+<span class="tag">Join us</span>
+<h2>Become a Karachi Greeter</h2>
+<p>Love your city? Share it. Greeters give a few hours when they can, and meet travellers from all over the world. You don't need to be a trained guide, just curious, kind and proud of Karachi.</p>
+<p><a class="btn alt" href="#" data-mail="Volunteer as a Karachi Greeter">Email us to volunteer</a></p>
+</div>
+<div class="card">
+<h3>What we look for</h3>
+<ul class="values" style="grid-template-columns:1fr">
+<li>Living in Karachi and knowing it well</li>
+<li>Comfortable conversing in English (other languages are a bonus)</li>
+<li>Friendly, reliable and respectful of every guest</li>
+<li>Willing to follow the Greeter core values, including no payment or tips</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="faq" class="tint">
+<div class="wrap" style="max-width:780px">
+<span class="tag">Questions</span>
+<h2>Frequently asked</h2>
+<details><summary>Is it really free?</summary><p>Yes. Greets are free and Greeters do not accept tips. If you want to support the movement, you can donate to the International Greeter Association.</p></details>
+<details><summary>How long does a Greet last?</summary><p>Typically a few hours, agreed with your Greeter beforehand. Some are shorter, such as a coffee or a food stop.</p></details>
+<details><summary>How big can my group be?</summary><p>Up to six people, so the experience stays personal.</p></details>
+<details><summary>Is it a tour?</summary><p>Not quite. Greeters aren't professional guides. It is a relaxed walk with a local volunteer who shares what they love about the city.</p></details>
+<details><summary>Is Karachi safe to walk around?</summary><p>Your Greeter will know which areas and times suit your plans. Before you travel, check your government's current travel advice and follow your Greeter's local guidance on the day.</p></details>
+<details><summary>Can I book on the day?</summary><p>Please contact us in advance, ideally at least two weeks, so we can find a volunteer for your dates.</p></details>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap two">
+<div>
+<strong style="font-size:1.1rem;color:#fff">Karachi Greeters</strong>
+<p>Free, volunteer-led walks with locals, in Karachi, Pakistan.</p>
+<p>Contact: <a href="#" data-mail="Hello Karachi Greeters" id="footMail">email us</a></p>
+</div>
+<div>
+<p>Karachi Greeters is a local chapter in the worldwide Greeter network and follows the <a href="https://internationalgreeter.org" rel="noopener">International Greeter Association</a> core values. Find other cities on their website.</p>
+<p>© <span id="yr"></span> Karachi Greeters</p>
+</div>
+</div>
+</footer>
+
+<script>
+/* ===== CONFIG: edit before publishing ===== */
+const CONFIG = {
+  email: "",        // e.g. "karachi@yourdomain.org"
+  whatsapp: ""      // optional, digits only with country code, e.g. "923001234567"
+};
+/* ========================================== */
+document.getElementById('yr').textContent = new Date().getFullYear();
+if(!CONFIG.email) document.getElementById('setupBanner').hidden = false;
+
+function mailto(subject, body){
+  return 'mailto:' + encodeURIComponent(CONFIG.email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body||'');
+}
+document.querySelectorAll('[data-mail]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    if(!CONFIG.email){alert('Contact email is not set up yet.');return;}
+    location.href = mailto(a.dataset.mail);
+  });
+});
+document.getElementById('greetForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!CONFIG.email){alert('Contact email is not set up yet. The site owner needs to add it in the CONFIG block.');return;}
+  const f = Object.fromEntries(new FormData(e.target));
+  const body = `Hello Karachi Greeters,\n\nI'd like to request a Greet.\n\nName: ${f.name}\nEmail: ${f.email}\nDates: ${f.dates}\nGroup size: ${f.size}\nFrom: ${f.from}\nLanguages: ${f.langs}\n\nInterests:\n${f.interests}\n\nThank you!`;
+  location.href = mailto('Greet request from ' + f.name, body);
+});
+</script>
+</body>
+</html>
